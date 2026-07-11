@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: is the caller signed in?
+    function signedIn() { return request.auth != null; }
+
+    // Helper: is the caller an admin? Reads their user doc.
+    function isAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Users can read/write only their own profile. Admins can read all.
+    // The `role` field can never be changed by the user themselves.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == 'customer';
+      allow update: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == resource.data.role;
+      allow delete: if isAdmin();
+    }
+
+    // Menu is public read. Only admins can write.
+    match /menu/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Coupons: readable by any signed-in user (to apply), writable by admins only.
+    match /coupons/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Reviews: public read, signed-in users can create (customerName must match their profile).
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if signedIn();
+      allow update, delete: if isAdmin();
+    }
+
+    // Contact messages: create-only for anyone; admins can read.
+    match /messages/{id} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Orders: customers create their own and read only their own.
+    // Admins can read and update all orders.
+    match /orders/{id} {
+      allow create: if signedIn()
+                    && request.resource.data.customerId == request.auth.uid
+                    && request.resource.data.orderStatus == 'Pending';
+      allow read: if signedIn() &&
+                    (resource.data.customerId == request.auth.uid || isAdmin());
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}

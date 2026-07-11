@@ -1,0 +1,152 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * TELUGU HOUSE — Warm Spice design system
+ * Palette: maroon #5A0F1A, gold #D4A017, cream #F5E6C8, deep cocoa #2B1810
+ * All colors in oklch. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-sans: "Inter", "system-ui", sans-serif;
+
+  --shadow-warm: 0 10px 30px -12px color-mix(in oklab, var(--primary) 40%, transparent);
+  --shadow-gold: 0 8px 24px -10px color-mix(in oklab, var(--gold) 45%, transparent);
+  --gradient-hero: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--gold) 0%, oklch(0.82 0.14 78) 100%);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Cream background, deep cocoa foreground */
+  --background: oklch(0.97 0.02 85);
+  --foreground: oklch(0.22 0.04 40);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.04 40);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.04 40);
+  /* Maroon */
+  --primary: oklch(0.35 0.14 25);
+  --primary-foreground: oklch(0.97 0.02 85);
+  --secondary: oklch(0.92 0.03 80);
+  --secondary-foreground: oklch(0.30 0.05 30);
+  --muted: oklch(0.93 0.02 80);
+  --muted-foreground: oklch(0.45 0.03 40);
+  /* Deep spice accent */
+  --accent: oklch(0.45 0.14 40);
+  --accent-foreground: oklch(0.97 0.02 85);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.55 0.15 145);
+  --success-foreground: oklch(0.98 0 0);
+  --border: oklch(0.87 0.02 75);
+  --input: oklch(0.87 0.02 75);
+  --ring: oklch(0.72 0.14 75);
+  /* Turmeric gold */
+  --gold: oklch(0.75 0.15 78);
+  --gold-foreground: oklch(0.22 0.04 40);
+}
+
+.dark {
+  --background: oklch(0.16 0.02 35);
+  --foreground: oklch(0.95 0.02 85);
+  --card: oklch(0.22 0.03 35);
+  --card-foreground: oklch(0.95 0.02 85);
+  --popover: oklch(0.22 0.03 35);
+  --popover-foreground: oklch(0.95 0.02 85);
+  --primary: oklch(0.55 0.18 28);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.28 0.03 35);
+  --secondary-foreground: oklch(0.95 0.02 85);
+  --muted: oklch(0.26 0.02 35);
+  --muted-foreground: oklch(0.72 0.03 70);
+  --accent: oklch(0.60 0.16 42);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.60 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.60 0.15 145);
+  --success-foreground: oklch(0.98 0 0);
+  --border: oklch(0.30 0.02 35);
+  --input: oklch(0.30 0.02 35);
+  --ring: oklch(0.75 0.14 75);
+  --gold: oklch(0.78 0.16 78);
+  --gold-foreground: oklch(0.18 0.03 35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Utility: subtle spice-pattern accent */
+@utility bg-spice {
+  background-image: radial-gradient(circle at 20% 10%, color-mix(in oklab, var(--gold) 18%, transparent), transparent 40%),
+                    radial-gradient(circle at 80% 90%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 45%);
+}
+
+@utility btn-hero {
+  background: var(--gradient-hero);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-warm);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  &:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  &:active { transform: translateY(0); }
+}
+
+@utility btn-gold {
+  background: var(--gradient-gold);
+  color: var(--gold-foreground);
+  box-shadow: var(--shadow-gold);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  &:hover { transform: translateY(-1px); filter: brightness(1.05); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@utility animate-fade-up { animation: fade-up .5s ease both; }
